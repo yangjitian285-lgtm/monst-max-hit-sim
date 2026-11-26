@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "モンスト 友情コンボ データベース v2.0（2024〜2026強制スキャン全項目網羅・実仕様厳密準拠）",
-    "notes": "ネオリフレクションリング（2025年7月ネオ改）、超強鋭角3方向追従型貫通弾（メビウス）、ハイクロススティンガー、スピニングブレイド等を追加。"
+    "notes": "ネオリフレクションリング（2025年7月ネオ改）、超強鋭角3方向追従型貫通弾（メビウス）、ハイクロススティンガー、スピニングブレイド等を追加。 2026-11-26 検証: アタッチボム6とクロス爆撃の威力を公開値（55,125 / 157,500）に修正し、五右衛門改・シュリ神化・マサムネ約束の実際の友情を追加。base_damage_per_hit や hit_per_bullet_per_enemy の多くはモデル用の仮定値。"
   },
   "friendships": {
     "neo_reflection_ring": {
@@ -198,7 +198,7 @@
       "wall_bounce": 0,
       "split_on_hit": false,
       "hit_per_bullet_per_enemy": 1.0,
-      "base_damage_per_hit": 165000,
+      "base_damage_per_hit": 55125,
       "triggerable_by_blast": true,
       "copyable": true,
       "speed_boost_mult": 1.0,
@@ -214,7 +214,7 @@
       "wall_bounce": 0,
       "split_on_hit": false,
       "hit_per_bullet_per_enemy": 1.0,
-      "base_damage_per_hit": 32000,
+      "base_damage_per_hit": 157500,
       "triggerable_by_blast": true,
       "copyable": true,
       "speed_boost_mult": 1.0,
@@ -314,6 +314,81 @@
       "speed_boost_mult": 1.0,
       "delay_seconds": 0.8,
       "notes": "基準ベンチマーク再現用。"
+    },
+    "goukai_breath": {
+      "name": "轟絶ブレス（石川五右衛門改）",
+      "category": "multi_tick",
+      "bullet_count": 1,
+      "piercing": true,
+      "wall_bounce": 0,
+      "split_on_hit": false,
+      "hit_per_bullet_per_enemy": 3.0,
+      "base_damage_per_hit": 30000,
+      "triggerable_by_blast": true,
+      "copyable": true,
+      "speed_boost_mult": 1.0,
+      "delay_seconds": 1.0,
+      "notes": "公開情報で名称のみ確認。ヒット数・威力はモデル用の仮定値（未確認）。"
+    },
+    "super_rampage_breath": {
+      "name": "超強ランページブレス（石川五右衛門改・副）",
+      "category": "multi_tick",
+      "bullet_count": 1,
+      "piercing": true,
+      "wall_bounce": 0,
+      "split_on_hit": false,
+      "hit_per_bullet_per_enemy": 4.0,
+      "base_damage_per_hit": 15000,
+      "triggerable_by_blast": true,
+      "copyable": true,
+      "speed_boost_mult": 1.0,
+      "delay_seconds": 1.0,
+      "notes": "公開情報で名称のみ確認。ヒット数・威力はモデル用の仮定値（未確認）。"
+    },
+    "fan_spread_10": {
+      "name": "扇形拡散弾10（シュリ神化）",
+      "category": "multi_bullet",
+      "bullet_count": 10,
+      "piercing": false,
+      "wall_bounce": 0,
+      "split_on_hit": false,
+      "hit_per_bullet_per_enemy": 1.0,
+      "base_damage_per_hit": 9758,
+      "triggerable_by_blast": true,
+      "copyable": true,
+      "speed_boost_mult": 1.0,
+      "delay_seconds": 1.0,
+      "notes": "威力9,758はアルテマ記載値（要約経由）。"
+    },
+    "reflect_shockwave_6": {
+      "name": "反射衝撃波6（シュリ神化・副）",
+      "category": "multi_bullet",
+      "bullet_count": 6,
+      "piercing": false,
+      "wall_bounce": 1,
+      "split_on_hit": false,
+      "hit_per_bullet_per_enemy": 1.0,
+      "base_damage_per_hit": 24132,
+      "triggerable_by_blast": true,
+      "copyable": true,
+      "speed_boost_mult": 1.0,
+      "delay_seconds": 1.0,
+      "notes": "威力24,132はアルテマ記載値（要約経由）。弾の挙動は簡略化。"
+    },
+    "super_bound_heal": {
+      "name": "超強バウンドヒール（マサムネ約束・副）",
+      "category": "support",
+      "bullet_count": 0,
+      "piercing": false,
+      "wall_bounce": 0,
+      "split_on_hit": false,
+      "hit_per_bullet_per_enemy": 0.0,
+      "base_damage_per_hit": 0,
+      "triggerable_by_blast": true,
+      "copyable": true,
+      "speed_boost_mult": 1.0,
+      "delay_seconds": 0.0,
+      "notes": "回復友情のためヒット数0。"
     }
   }
 }

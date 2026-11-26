@@ -1,7 +1,14 @@
 {
   "_meta": {
     "description": "モンスト 最大ヒット数検証 候補キャラクターDB v2.0（真獣神化フラグ・2024〜2026最新枠完全網羅）",
-    "notes": "is_shin_jushinka=true のキャラは真獣神化アシスト（マサムネ約束のバブリー等）の付与対象外。"
+    "notes": "2026-11-26 検証: アルテマ/AppMedia の評価ページと照合し、宇髄改・五右衛門改・シュリ神化・ネオ改・マサムネ約束の公開値を反映。公開情報で確認できない値は各キャラの unverified に列挙（モデル用の仮定値）。",
+    "verified_sources": [
+      "https://altema.jp/monsuto/hyoka/6187",
+      "https://altema.jp/monsuto/hyoka/3392",
+      "https://altema.jp/monsuto/hyoka/3470",
+      "https://altema.jp/monsuto/hyoka/6030",
+      "https://altema.jp/monsuto/hyoka/8717"
+    ]
   },
   "characters": [
     {
@@ -61,36 +68,40 @@
         "attack_mult": 1.5,
         "clone_count": 0
       },
-      "notes": "2025年7月実装。亜人・超砲撃型で宇髄改と同族＆戦型一致！事前SSのアクセラレータ加速＋ネオリフレクションリング＋爆絶爆発を1体で同時供給。"
+      "notes": "獣神化改「ネオ：レゾナンス・モード」。亜人・反射・超砲撃。SS（6+6）は貫通変化＋オールアンチ＋アクセラレータ状態。友情はネオリフレクションリング／爆絶爆発。",
+      "unverified": ["属性（water）", "base_speed / base_attack", "実装時期（2025年7月）", "SSの速度・攻撃倍率とアクセラレータの加速量"]
     },
     {
       "id": "masamune_yakusoku",
-      "name": "マサムネ：約束の焔刃（真獣神化 / ボス開始時バブリー付与アシスト）",
+      "name": "マサムネ：約束の焔刃（真獣神化 / ボス開始時に自身がバブリー状態になるアシスト）",
       "is_shin_jushinka": true,
       "element": "fire",
       "hit_type": "pierce",
       "battle_type": "super_blast",
       "race": "サムライ",
-      "base_speed": 392.40,
-      "base_attack": 32100,
+      "base_speed": 448.22,
+      "base_attack": 29191,
       "main_friendship": "spinning_blade",
-      "sub_friendship": "super_blast",
+      "sub_friendship": "super_bound_heal",
       "friendship_x2": false,
       "has_copy": false,
       "has_speed_up_friendship": false,
       "assist_bubbly_on_boss_start": true,
+      "assist_bubbly_target": "self",
       "assist_bubbly_decel_reduction": 0.25,
       "super_speed_wall_boost": false,
       "dash_mult": 1.0,
       "ss": {
-        "name": "自強化＋ショットスキル",
-        "type": "self_boost",
-        "turn": 16,
-        "speed_mult": 1.8,
+        "name": "大号令＋再度大号令（12+12）",
+        "type": "great_command",
+        "turn": 24,
+        "speed_mult": 1.75,
+        "ally_speed_mult": 1.7,
         "attack_mult": 1.8,
         "clone_count": 0
       },
-      "notes": "真獣神化アシスト：各ボスマップ開始時に非・真獣神化キャラへバブリー状態（減速率25%緩和）を自動付与。貫通・超砲撃で宇髄改と撃種＆戦型一致！"
+      "notes": "アシストスキル原文は「各ボスマップ開始時に一定期間、バブリー状態になる」。他キャラ（1P）へ付与するとは書かれていないため、マサムネ自身にのみ適用する。SSは大号令（12+12）。",
+      "unverified": ["バブリーの減速率緩和量（25%）", "SSの速度・攻撃・号令倍率"]
     },
     {
       "id": "mobius_shin",
@@ -437,7 +448,7 @@
     },
     {
       "id": "ishikawa_goemon_kai",
-      "name": "石川五右衛門（獣神化・改 / 5T継続 4面加速壁＋全敵アクセラレータSS）",
+      "name": "石川五右衛門（獣神化・改 / ふれた敵アクセラレータ＋ふれた壁に加速壁SS）",
       "is_shin_jushinka": false,
       "element": "wood",
       "hit_type": "pierce",
@@ -445,45 +456,46 @@
       "race": "亜人",
       "base_speed": 465.20,
       "base_attack": 28400,
-      "main_friendship": "super_blast",
-      "sub_friendship": "speed_up",
+      "main_friendship": "goukai_breath",
+      "sub_friendship": "super_rampage_breath",
       "friendship_x2": false,
       "has_copy": false,
-      "has_speed_up_friendship": true,
+      "has_speed_up_friendship": false,
       "super_speed_wall_boost": true,
       "dash_mult": 1.0,
       "deploys_persistent_accel_wall_4sides": true,
       "deploys_persistent_enemy_accelerator": true,
       "ss_effect_duration_turns": 5,
       "ss": {
-        "name": "ふれた敵をアクセラレータ状態＋ふれた壁すべてに加速壁展開（2段階目・5T継続）",
+        "name": "旭日昇天黄金煙管-絶景-（24+4）：一定期間ふれた敵をアクセラレータ状態にし、ふれた壁すべてに加速壁を張る",
         "type": "deploy_4wall_and_enemy_accel",
         "turn": 28,
         "speed_mult": 1.8,
         "attack_mult": 1.8,
         "clone_count": 0
       },
-      "notes": "亜人・貫通で宇髄改＆シュリ神化と同族・同撃種一致！直前ターンに撃つことで訓練場ヴィーラ/アンチテーゼ（1ダメ不死）に4面加速壁＋全敵アクセラレータを5ターン展開可能。"
+      "notes": "亜人・貫通で宇髄改＆シュリ神化と同族・同撃種一致。友情は轟絶ブレス／超強ランページブレス。SS文面は「一定期間」で、4面すべてに張れるか・次ターン以降何ターン残るかは公開情報で未確認。",
+      "unverified": ["加速壁を4面すべてに張れること", "加速壁・アクセラレータ状態が5ターン継続すること（ss_effect_duration_turns）", "base_speed / base_attack（評価ページに数値未掲載）", "SSの速度・攻撃倍率"]
     },
     {
       "id": "shuri_kamika",
-      "name": "シュリ（神化：琉球舞奏姫 / 敵接触毎バウンド貫通弾SS・亜人貫通砲撃）",
+      "name": "シュリ（神化：琉球舞奏姫 / 敵接触毎に貫通弾SS・亜人貫通砲撃）",
       "is_shin_jushinka": false,
       "element": "wood",
       "hit_type": "pierce",
       "battle_type": "blast",
       "race": "亜人",
-      "base_speed": 255.60,
-      "base_attack": 17718,
-      "main_friendship": "chotetsu_penetrate_homing_18",
-      "sub_friendship": "super_blast",
+      "base_speed": 293.85,
+      "base_attack": 20293,
+      "main_friendship": "fan_spread_10",
+      "sub_friendship": "reflect_shockwave_6",
       "friendship_x2": false,
       "has_copy": false,
       "has_speed_up_friendship": false,
       "super_speed_wall_boost": false,
       "dash_mult": 1.0,
       "ss": {
-        "name": "バウンド貫通弾（敵にふれる毎に周囲へ貫通弾16発を放つ）",
+        "name": "シーサー・エイサー・チムドンドン（敵にふれる毎に貫通弾を周囲に放つ）",
         "type": "bound_pierce_bullets",
         "turn": 20,
         "speed_mult": 1.55,
@@ -491,7 +503,8 @@
         "clone_count": 0,
         "pierce_bullets_per_contact": 16
       },
-      "notes": "轟絶ヴィーラ1万ヒット超えの伝説枠。貫通・亜人・砲撃型のため宇髄と全く同じ加速実体系。敵に1回触れるたび全方位16発の貫通弾を放ち、密集12部位を多段貫通する。"
+      "notes": "貫通・亜人・砲撃型のため宇髄と同じ加速実体系。SSは敵に触れるたび周囲に貫通弾を放つ。友情は扇形拡散弾10／反射衝撃波6。",
+      "unverified": ["1回の接触で放つ貫通弾の数（16発）", "SSの速度・攻撃倍率", "ヴィーラで1万ヒット超えの実績（出典なし・削除）"]
     }
   ]
 }

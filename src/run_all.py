@@ -25,11 +25,13 @@ def build_text_report(result: Dict[str, Any]) -> str:
     lines.append("モンスト 理論上の最大ヒット数 検証・最適化シミュレーション 最終レポート v2.0")
     lines.append("（排他マトリクス・2分岐強制比較・逆厳選・2024-26最新枠・部位別物理・品質ゲート完備）")
     lines.append("=" * 84)
+    lines.append("【注意】数値はモデル上の試算です。1ターン25秒の強制停止、訓練場の1ダメ固定、較正基準6,597hitは公開情報で未確認。")
+    lines.append("  訓練場のプレイは戦績にカウントされないとの記載あり（https://altema.jp/monsuto/kunrenjyo）。品質ゲートは内部整合チェックです。")
     lines.append("")
 
     # Quality Gate Summary
     qg = result["quality_gate"]
-    lines.append(f"【Phase 0 / Phase 2 クロスチェック品質ゲート：{qg['overall_status']} ({qg['passed_count']}/{qg['total_checks']})】")
+    lines.append(f"【Phase 0 / Phase 2 内部整合チェック（品質ゲート）：{qg['overall_status']} ({qg['passed_count']}/{qg['total_checks']})】")
     for c in qg["checks"]:
         lines.append(f"  [{c['status']}] {c['id']} {c['name']} :: {c['detail']}")
     lines.append("")

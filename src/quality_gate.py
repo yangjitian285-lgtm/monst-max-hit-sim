@@ -1,7 +1,8 @@
 """
-Phase 0 / Phase 2 クロスチェック品質ゲート (Quality Gate)
-既存の1万〜数万ヒット実測事例・仕様Wiki・排他マトリクスと全項目を自動突合し、
-モデルに未反映の仕様・矛盾・不整合が1つでもあれば FAIL として検知する。
+Phase 0 / Phase 2 内部整合チェック (Quality Gate)
+コード・データ・排他マトリクス（data/exclusion_matrix.json）が互いに矛盾していないかを確認する。
+注意: ここで確認するのはプロジェクト内部の整合であり、ゲームの実仕様と照合したものではない。
+QG-08 は較正で合わせた値そのもの、QG-09 は出典のない想定レンジとの比較である。
 """
 from __future__ import annotations
 
@@ -77,13 +78,13 @@ def run_quality_gate(
 
     # QG-04: 真獣神化アシスト制約（非真獣神化のみ対象・真獣神化は対象外）ゲート
     assist_on_uzui = evaluate_shin_jushinka_assist([chars["uzui_kai"], chars["masamune_yakusoku"], chars["neo_resonance_kai"], chars["benzaiten_kai"]], quests["antithesis_boss2"])
-    assist_on_mobius = evaluate_shin_jushinka_assist([chars["mobius_shin"], chars["masamune_yakusoku"], chars["neo_resonance_kai"], chars["benzaiten_kai"]], quests["antithesis_boss2"])
-    assist_on_midboss = evaluate_shin_jushinka_assist([chars["uzui_kai"], chars["masamune_yakusoku"], chars["neo_resonance_kai"], chars["benzaiten_kai"]], quests["antithesis_st5"])
+    assist_on_self = evaluate_shin_jushinka_assist([chars["masamune_yakusoku"], chars["uzui_kai"], chars["neo_resonance_kai"], chars["benzaiten_kai"]], quests["antithesis_boss2"])
+    assist_on_midboss = evaluate_shin_jushinka_assist([chars["masamune_yakusoku"], chars["uzui_kai"], chars["neo_resonance_kai"], chars["benzaiten_kai"]], quests["antithesis_st5"])
     add_check(
         "QG-04",
-        "EX-03: 真獣神化アシスト（マサムネ約束）対象制約",
-        assist_on_uzui["applied"] and (not assist_on_mobius["applied"]) and (not assist_on_midboss["applied"]),
-        f"宇髄改(ボス面)={assist_on_uzui['applied']}, メビウス真獣神化(ボス面)={assist_on_mobius['applied']}, 宇髄改(中ボス面)={assist_on_midboss['applied']}",
+        "EX-03: マサムネ約束のアシストは自身のみ（1Pへは付与しない）",
+        (not assist_on_uzui["applied"]) and assist_on_self["applied"] and (not assist_on_midboss["applied"]),
+        f"宇髄改1P+マサムネ4P(ボス面)={assist_on_uzui['applied']}(期待False), マサムネ1P(ボス面)={assist_on_self['applied']}(期待True), マサムネ1P(中ボス面)={assist_on_midboss['applied']}(期待False)",
     )
 
     # QG-05: 厳格な逆厳選ルール（加撃速NG・攻撃+0）ゲート
@@ -95,8 +96,8 @@ def run_quality_gate(
     add_check(
         "QG-05",
         "EX-06: 厳格逆厳選（加撃速NG・純加速/加速命6種ELのみ）",
-        (berry_strict["attack_bonus_1p"] == 0) and (abs(berry_strict["speed_bonus_1p"] - 131.7) < 0.05),
-        f"攻撃加算=+{berry_strict['attack_bonus_1p']}(期待0), 速度加算=+{berry_strict['speed_bonus_1p']}km/h(期待+131.7)",
+        (berry_strict["attack_bonus_1p"] == 0) and (abs(berry_strict["speed_bonus_1p"] - 131.5) < 0.05),
+        f"攻撃加算=+{berry_strict['attack_bonus_1p']}(期待0), 速度加算=+{berry_strict['speed_bonus_1p']}km/h(期待+131.5)",
     )
 
     # QG-06: 2024-2026 強制スキャンリスト網羅ゲート
@@ -125,7 +126,7 @@ def run_quality_gate(
     cal_err = float(cal_report["relative_error_pct"])
     add_check(
         "QG-08",
-        "Phase 1: 基準ベンチマーク(6,597hit)再現精度",
+        "Phase 1: 較正値(6,597hit・出典未確認)への当てはめ誤差 ※精度の検証ではない",
         cal_err <= 3.5,
         f"再現p75={cal_report['reproduced_benchmark']['p75_hits']}hit, 相対誤差={cal_err:.2f}% (閾値<=3.5%)",
     )
@@ -134,9 +135,9 @@ def run_quality_gate(
     top_pl_max = opt_results["global_top_playable_now"][0]["max_hits"]
     add_check(
         "QG-09",
-        "Phase 2: 既存実測（1万〜2万級）との物理整合＆異常発散チェック",
+        "Phase 2: 異常発散チェック（想定レンジ10,000〜35,000・出典なし）",
         10000 <= top_pl_max <= 35000,
-        f"現行プレイ可能最適最大={top_pl_max:,}hit（実測報告帯10,000〜25,000と整合・異常発散なし）",
+        f"現行プレイ可能最適最大={top_pl_max:,}hit（想定レンジ内・出典のある実測値との照合ではない）",
     )
 
     # QG-10: 必須2分岐（Branch 1: 通常+レプリカ/クリスティーヌ vs Branch 2: SS+継続守護獣/アシスト）両方評価済

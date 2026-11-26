@@ -21,17 +21,19 @@ DATA_DIR = PROJECT_ROOT / "data"
 
 # わくわくの実（加速系・特級EL）
 # 厳格な逆厳選ルール(EX-06): allow_atk_speed_berries=False の場合、
-# 攻撃力が上がる「加撃速」3種を除外し、純粋加速＋加速命の6種EL（合計+131.7km/h・攻撃+0）のみ許可。
+# 攻撃力が上がる「加撃速」3種を除外し、純粋加速＋加速命の6種EL（合計+131.5km/h・攻撃+0）のみ許可。
+# 数値は特級ELの公開値（https://altema.jp/monsuto/wakuwakuminel、2026-11-26確認）。
+# 同じ実を複数キャラに付けた場合の重ね掛け可否は未確認のため、各種類1個ずつで配分する。
 SPEED_BERRIES_EL: Dict[str, Dict[str, Any]] = {
     "same_race_speed":      {"name": "同族・加速EL",   "speed": 36.6, "attack": 0,    "scope": "race"},
     "same_race_hp_speed":   {"name": "同族・加速命EL", "speed": 29.3, "attack": 0,    "scope": "race"},
     "same_race_atk_speed":  {"name": "同族・加撃速EL", "speed": 29.3, "attack": 2200, "scope": "race"},
     "same_hit_speed":       {"name": "撃種・加速EL",   "speed": 18.3, "attack": 0,    "scope": "hit_type"},
-    "same_hit_hp_speed":    {"name": "撃種・加速命EL", "speed": 14.6, "attack": 0,    "scope": "hit_type"},
-    "same_hit_atk_speed":   {"name": "撃種・加撃速EL", "speed": 14.6, "attack": 1100, "scope": "hit_type"},
+    "same_hit_hp_speed":    {"name": "撃種・加速命EL", "speed": 14.5, "attack": 0,    "scope": "hit_type"},
+    "same_hit_atk_speed":   {"name": "撃種・加撃速EL", "speed": 14.5, "attack": 1100, "scope": "hit_type"},
     "same_type_speed":      {"name": "戦型・加速EL",   "speed": 18.3, "attack": 0,    "scope": "battle_type"},
-    "same_type_hp_speed":   {"name": "戦型・加速命EL", "speed": 14.6, "attack": 0,    "scope": "battle_type"},
-    "same_type_atk_speed":  {"name": "戦型・加撃速EL", "speed": 14.6, "attack": 1100, "scope": "battle_type"},
+    "same_type_hp_speed":   {"name": "戦型・加速命EL", "speed": 14.5, "attack": 0,    "scope": "battle_type"},
+    "same_type_atk_speed":  {"name": "戦型・加撃速EL", "speed": 14.5, "attack": 1100, "scope": "battle_type"},
 }
 
 # 逆厳選（非1ダメ環境向け不死化倍率）
@@ -104,7 +106,7 @@ class CalibratedParams:
     enemy_pierce_decel: float = 0.968
     enemy_bounce_decel: float = 0.945
     stop_speed_px_per_sec: float = 85.0
-    timeout_sec: float = 25.0                  # 1ターン強制停止タイムアウト (秒)
+    timeout_sec: float = 25.0                  # 1ターン強制停止タイムアウト (秒) ※公開情報で未確認の仮定値。結果はほぼこの値に比例する
     # 較正対象主要係数（Phase 1 で同定）
     uzui_slash_density_scale: float = 1.0
     uzui_wife_duration_ratio: float = 0.88
@@ -150,22 +152,24 @@ def load_databases() -> Tuple[Dict[str, Any], Dict[str, Dict[str, Any]], Dict[st
 
 def evaluate_shin_jushinka_assist(party: List[Dict[str, Any]], quest: Dict[str, Any]) -> Dict[str, Any]:
     """
-    EX-03: 真獣神化アシスト制約（マサムネ約束の各ボスマップ開始時バブリー付与）
-    - パーティ内にマサムネ（約束）が存在し、かつ quest.is_boss_map == True のとき発動候補
-    - 付与対象は『非・真獣神化キャラ（is_shin_jushinka == False）』のみ！
+    EX-03: アシストスキル（マサムネ約束「各ボスマップ開始時に一定期間、バブリー状態になる」）
+    - 公開情報の文面は「バブリー状態になる」で、他キャラへ付与するとは書かれていない
+      （https://altema.jp/monsuto/hyoka/8717）。よってアシスト所持キャラ自身にのみ適用する。
+    - ショットするのは1Pなので、1Pがアシスト所持者でボスマップのときだけ減速率緩和を適用する。
+    - 緩和量 0.25 は未確認のモデル値。
     """
     has_masamune = any(u.get("assist_bubbly_on_boss_start", False) for u in party)
     p1 = party[0]
     if not has_masamune:
         return {"applied": False, "decel_reduction": 0.0, "reason": "マサムネ（約束）未編成"}
+    if not p1.get("assist_bubbly_on_boss_start", False):
+        return {"applied": False, "decel_reduction": 0.0, "reason": "EX-03: マサムネ（約束）のバブリーは自身のみ。1P以外に編成しても1Pには付与されない"}
     if not quest.get("is_boss_map", False):
         return {"applied": False, "decel_reduction": 0.0, "reason": "非ボスマップ（道中/中ボス面のため未発動）"}
-    if p1.get("is_shin_jushinka", False):
-        return {"applied": False, "decel_reduction": 0.0, "reason": "EX-03制約: 1Pが真獣神化キャラのためアシスト対象外"}
     return {
         "applied": True,
-        "decel_reduction": 0.25,
-        "reason": "マサムネ（約束）アシスト発動：非・真獣神化1Pへボス開始時バブリー付与（減速率25%緩和）",
+        "decel_reduction": float(p1.get("assist_bubbly_decel_reduction", 0.25)),
+        "reason": "マサムネ（約束）1P：ボス開始時に自身がバブリー状態（減速率緩和25%は仮定値）",
     }
 
 
@@ -584,6 +588,9 @@ def simulate_turn_2d(
         main_triggers_ally = bool(ss.get("triggers_ally_friendship_on_explosion", False))
     elif ss_type == "bound_diffusion":
         main_bound_diff = int(ss.get("bullets_per_contact", 16))
+    elif ss_type == "bound_pierce_bullets":
+        # シュリ神化SS（敵にふれる毎に貫通弾を周囲に放つ）。以前は未処理でSS効果が0になっていた
+        main_bound_diff = int(ss.get("pierce_bullets_per_contact", 16))
 
     actors.append(
         MovingActor(

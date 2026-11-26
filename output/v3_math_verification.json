@@ -55,14 +55,14 @@
     {
       "label": "S1. 【訓練場ヴィーラ】宇髄改 × 石川五右衛門改(4面加速壁＋全敵加速) × ネオ改 × 弁財天改（標準・嫁連動50%）",
       "n_trials": 80,
-      "mean_hits": 30238.1,
+      "mean_hits": 30247.6,
       "ci95": [
-        29509.6,
-        30966.5
+        29582.2,
+        30913.0
       ],
-      "p90_hits": 35255,
-      "p99_hits": 39718,
-      "max_hits": 41131,
+      "p90_hits": 35248,
+      "p99_hits": 39760,
+      "max_hits": 41152,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -72,26 +72,26 @@
       "avg_clipped": 0,
       "best_breakdown": {
         "direct": 2051,
-        "ss_uzui_aoe": 38011,
+        "ss_uzui_aoe": 38055,
         "ss_shuri_pierce_bullets": 0,
         "vision_base": 0,
-        "friendship": 997,
+        "friendship": 974,
         "post_burst": 72
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
       "assist_note": "マサムネ（約束）未編成"
     },
     {
-      "label": "S2. 【訓練場ヴィーラ】宇髄改 × 石川五右衛門改 × ネオ改 × マサムネ約束（守護獣フリー・標準嫁連動50%）",
+      "label": "S2. 【訓練場ヴィーラ】宇髄改 × 石川五右衛門改 × ネオ改 × マサムネ約束（守護獣なし・マサムネのバブリーは1Pに付かない・標準嫁連動50%）",
       "n_trials": 80,
-      "mean_hits": 29580.7,
+      "mean_hits": 29730.4,
       "ci95": [
-        28853.4,
-        30308.0
+        29030.8,
+        30429.9
       ],
-      "p90_hits": 34558,
-      "p99_hits": 39061,
-      "max_hits": 40431,
+      "p90_hits": 33998,
+      "p99_hits": 40255,
+      "max_hits": 40904,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -100,27 +100,27 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 2051,
-        "ss_uzui_aoe": 38011,
+        "direct": 1999,
+        "ss_uzui_aoe": 38491,
         "ss_shuri_pierce_bullets": 0,
         "vision_base": 0,
-        "friendship": 297,
+        "friendship": 342,
         "post_burst": 72
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
-      "assist_note": "マサムネ（約束）アシスト発動：非・真獣神化1Pへボス開始時バブリー付与（減速率25%緩和）"
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
+      "assist_note": "EX-03: マサムネ（約束）のバブリーは自身のみ。1P以外に編成しても1Pには付与されない"
     },
     {
       "label": "S3. 【訓練場アンチテーゼ ボス2/3】宇髄改 × 石川五右衛門改 × ネオ改 × 弁財天改（標準・嫁連動50%）",
       "n_trials": 80,
-      "mean_hits": 27462.9,
+      "mean_hits": 27533.2,
       "ci95": [
-        26886.0,
-        28039.9
+        26969.8,
+        28096.7
       ],
-      "p90_hits": 31603,
-      "p99_hits": 35021,
-      "max_hits": 36136,
+      "p90_hits": 31661,
+      "p99_hits": 35005,
+      "max_hits": 36163,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -129,27 +129,27 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 1814,
-        "ss_uzui_aoe": 33657,
+        "direct": 1815,
+        "ss_uzui_aoe": 33693,
         "ss_shuri_pierce_bullets": 0,
         "vision_base": 0,
-        "friendship": 599,
+        "friendship": 589,
         "post_burst": 66
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
       "assist_note": "マサムネ（約束）未編成"
     },
     {
       "label": "S4. 【訓練場ヴィーラ・極狭縦カン】シュリ神化(16方向レイキャスト貫通弾) × 石川五右衛門改(全敵加速のみ/ブロック非加速)",
       "n_trials": 80,
-      "mean_hits": 22937.8,
+      "mean_hits": 23572.8,
       "ci95": [
-        22601.0,
-        23274.6
+        23238.6,
+        23907.0
       ],
-      "p90_hits": 24816,
-      "p99_hits": 25695,
-      "max_hits": 25920,
+      "p90_hits": 25397,
+      "p99_hits": 26652,
+      "max_hits": 26801,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -158,28 +158,28 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 2395,
+        "direct": 2437,
         "ss_uzui_aoe": 0,
-        "ss_shuri_pierce_bullets": 22574,
+        "ss_shuri_pierce_bullets": 23557,
         "vision_base": 0,
-        "friendship": 951,
+        "friendship": 807,
         "post_burst": 0
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
       "assist_note": "マサムネ（約束）未編成"
     },
     {
       "label": "S4b.【実測照合】シュリ神化・極狭縦カン（五右衛門なし・通常バブリーのみ＠ヴィーラ）",
       "n_trials": 80,
-      "mean_hits": 1489.4,
+      "mean_hits": 1675.6,
       "ci95": [
-        1326.9,
-        1651.8
+        1504.6,
+        1846.7
       ],
-      "p90_hits": 2731,
-      "p99_hits": 3109,
-      "max_hits": 3177,
-      "avg_sec": 1.39,
+      "p90_hits": 2819,
+      "p99_hits": 3176,
+      "max_hits": 3856,
+      "avg_sec": 1.5,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
         "speed_stopped": 100.0,
@@ -187,27 +187,27 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 138,
+        "direct": 203,
         "ss_uzui_aoe": 0,
-        "ss_shuri_pierce_bullets": 1497,
+        "ss_shuri_pierce_bullets": 2106,
         "vision_base": 0,
-        "friendship": 1542,
+        "friendship": 1547,
         "post_burst": 0
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
       "assist_note": "マサムネ（約束）未編成"
     },
     {
       "label": "S5. 【訓練場ヴィーラ・通常斜め弾き】シュリ神化 × 石川五右衛門改 × ネオ改 × 弁財天改",
       "n_trials": 80,
-      "mean_hits": 2525.9,
+      "mean_hits": 2507.8,
       "ci95": [
-        2407.4,
-        2644.4
+        2385.4,
+        2630.2
       ],
-      "p90_hits": 2904,
-      "p99_hits": 4060,
-      "max_hits": 4703,
+      "p90_hits": 2803,
+      "p99_hits": 4058,
+      "max_hits": 5031,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -216,27 +216,27 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 672,
+        "direct": 660,
         "ss_uzui_aoe": 0,
-        "ss_shuri_pierce_bullets": 3864,
+        "ss_shuri_pierce_bullets": 4312,
         "vision_base": 0,
-        "friendship": 167,
+        "friendship": 59,
         "post_burst": 0
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
       "assist_note": "マサムネ（約束）未編成"
     },
     {
       "label": "S6. 【訓練場ディヴィジョン実属性検証】宇髄改 Lv1/タス未振り(光→火 等倍1.0×攻0.28=0.28倍) × ネオ改 × マサムネ約束 × 弁財天改",
       "n_trials": 80,
-      "mean_hits": 19150.3,
+      "mean_hits": 17165.6,
       "ci95": [
-        18770.6,
-        19530.0
+        16738.4,
+        17592.8
       ],
-      "p90_hits": 20497,
-      "p99_hits": 22826,
-      "max_hits": 22998,
+      "p90_hits": 19692,
+      "p99_hits": 21552,
+      "max_hits": 21571,
       "avg_sec": 25.0,
       "turn_end_pct": {
         "enemy_wiped": 0.0,
@@ -245,159 +245,159 @@
       },
       "avg_clipped": 0,
       "best_breakdown": {
-        "direct": 901,
-        "ss_uzui_aoe": 21552,
+        "direct": 687,
+        "ss_uzui_aoe": 20304,
         "ss_shuri_pierce_bullets": 0,
         "vision_base": 0,
-        "friendship": 497,
+        "friendship": 532,
         "post_burst": 48
       },
-      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.7 km/h (攻撃+0)",
-      "assist_note": "マサムネ（約束）アシスト発動：非・真獣神化1Pへボス開始時バブリー付与（減速率25%緩和）"
+      "berry_note": "純加速/加速命限定(加撃速NG) 6種EL合計 +131.5 km/h (攻撃+0)",
+      "assist_note": "EX-03: マサムネ（約束）のバブリーは自身のみ。1P以外に編成しても1Pには付与されない"
     }
   ],
   "uncertainty_band_matrix": [
     {
       "regime": "悲観（嫁連動0%・厳格間引き80/120）",
       "timeout_sec": 15.0,
-      "uzui_goemon_mean": 12952.0,
-      "uzui_goemon_max": 17370,
-      "shuri_goemon_mean": 14054.6,
-      "shuri_goemon_max": 15570,
+      "uzui_goemon_mean": 13122.7,
+      "uzui_goemon_max": 18250,
+      "shuri_goemon_mean": 14406.2,
+      "shuri_goemon_max": 16104,
       "winner": "シュリ神化×五右衛門改"
     },
     {
       "regime": "悲観（嫁連動0%・厳格間引き80/120）",
       "timeout_sec": 20.0,
-      "uzui_goemon_mean": 14764.7,
-      "uzui_goemon_max": 20333,
-      "shuri_goemon_mean": 18592.3,
-      "shuri_goemon_max": 20576,
+      "uzui_goemon_mean": 14961.6,
+      "uzui_goemon_max": 21221,
+      "shuri_goemon_mean": 19081.3,
+      "shuri_goemon_max": 21237,
       "winner": "シュリ神化×五右衛門改"
     },
     {
       "regime": "悲観（嫁連動0%・厳格間引き80/120）",
       "timeout_sec": 25.0,
-      "uzui_goemon_mean": 16542.4,
-      "uzui_goemon_max": 23295,
-      "shuri_goemon_mean": 23125.5,
-      "shuri_goemon_max": 25582,
+      "uzui_goemon_mean": 16753.1,
+      "uzui_goemon_max": 24191,
+      "shuri_goemon_mean": 23745.9,
+      "shuri_goemon_max": 26416,
       "winner": "シュリ神化×五右衛門改"
     },
     {
       "regime": "悲観（嫁連動0%・厳格間引き80/120）",
       "timeout_sec": 30.0,
-      "uzui_goemon_mean": 18329.1,
-      "uzui_goemon_max": 26266,
-      "shuri_goemon_mean": 27666.5,
-      "shuri_goemon_max": 30547,
+      "uzui_goemon_mean": 18574.6,
+      "uzui_goemon_max": 27152,
+      "shuri_goemon_mean": 28392.6,
+      "shuri_goemon_max": 31502,
       "winner": "シュリ神化×五右衛門改"
     },
     {
       "regime": "標準（嫁連動50%・標準間引き160/240）",
       "timeout_sec": 15.0,
-      "uzui_goemon_mean": 18134.2,
-      "uzui_goemon_max": 25223,
-      "shuri_goemon_mean": 14075.5,
-      "shuri_goemon_max": 15624,
+      "uzui_goemon_mean": 18262.8,
+      "uzui_goemon_max": 25228,
+      "shuri_goemon_mean": 14423.3,
+      "shuri_goemon_max": 16203,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "標準（嫁連動50%・標準間引き160/240）",
       "timeout_sec": 20.0,
-      "uzui_goemon_mean": 23948.7,
-      "uzui_goemon_max": 33251,
-      "shuri_goemon_mean": 18620.1,
-      "shuri_goemon_max": 20651,
+      "uzui_goemon_mean": 24103.1,
+      "uzui_goemon_max": 33264,
+      "shuri_goemon_mean": 19103.7,
+      "shuri_goemon_max": 21367,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "標準（嫁連動50%・標準間引き160/240）",
       "timeout_sec": 25.0,
-      "uzui_goemon_mean": 29541.5,
-      "uzui_goemon_max": 41131,
-      "shuri_goemon_mean": 23160.3,
-      "shuri_goemon_max": 25695,
+      "uzui_goemon_mean": 29710.3,
+      "uzui_goemon_max": 41152,
+      "shuri_goemon_mean": 23774.7,
+      "shuri_goemon_max": 26588,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "標準（嫁連動50%・標準間引き160/240）",
       "timeout_sec": 30.0,
-      "uzui_goemon_mean": 35282.4,
-      "uzui_goemon_max": 49230,
-      "shuri_goemon_mean": 27708.8,
-      "shuri_goemon_max": 30656,
+      "uzui_goemon_mean": 35485.6,
+      "uzui_goemon_max": 49241,
+      "shuri_goemon_mean": 28427.2,
+      "shuri_goemon_max": 31709,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "楽観（嫁連動100%・緩間引き320/480）",
       "timeout_sec": 15.0,
-      "uzui_goemon_mean": 18109.7,
-      "uzui_goemon_max": 25275,
-      "shuri_goemon_mean": 14075.5,
-      "shuri_goemon_max": 15624,
+      "uzui_goemon_mean": 18239.5,
+      "uzui_goemon_max": 25278,
+      "shuri_goemon_mean": 14423.3,
+      "shuri_goemon_max": 16203,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "楽観（嫁連動100%・緩間引き320/480）",
       "timeout_sec": 20.0,
-      "uzui_goemon_mean": 23936.9,
-      "uzui_goemon_max": 33289,
-      "shuri_goemon_mean": 18620.1,
-      "shuri_goemon_max": 20651,
+      "uzui_goemon_mean": 24092.9,
+      "uzui_goemon_max": 33300,
+      "shuri_goemon_mean": 19103.7,
+      "shuri_goemon_max": 21367,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "楽観（嫁連動100%・緩間引き320/480）",
       "timeout_sec": 25.0,
-      "uzui_goemon_mean": 29519.4,
-      "uzui_goemon_max": 41223,
-      "shuri_goemon_mean": 23160.3,
-      "shuri_goemon_max": 25695,
+      "uzui_goemon_mean": 29689.2,
+      "uzui_goemon_max": 41242,
+      "shuri_goemon_mean": 23774.7,
+      "shuri_goemon_max": 26588,
       "winner": "宇髄改×五右衛門改"
     },
     {
       "regime": "楽観（嫁連動100%・緩間引き320/480）",
       "timeout_sec": 30.0,
-      "uzui_goemon_mean": 35285.6,
-      "uzui_goemon_max": 49361,
-      "shuri_goemon_mean": 27708.8,
-      "shuri_goemon_max": 30656,
+      "uzui_goemon_mean": 35490.3,
+      "uzui_goemon_max": 49370,
+      "shuri_goemon_mean": 28427.2,
+      "shuri_goemon_max": 31709,
       "winner": "宇髄改×五右衛門改"
     }
   ],
   "extreme_hitbox_density_sweep": [
     {
       "total_hitboxes": 12,
-      "uzui_goemon_mean": 29617.4,
-      "uzui_goemon_max": 41131,
-      "shuri_goemon_mean": 23203.8,
-      "shuri_goemon_max": 25672,
+      "uzui_goemon_mean": 29817.1,
+      "uzui_goemon_max": 41152,
+      "shuri_goemon_mean": 23707.4,
+      "shuri_goemon_max": 26497,
       "can_reach_99999": false
     },
     {
       "total_hitboxes": 16,
-      "uzui_goemon_mean": 40307.4,
-      "uzui_goemon_max": 46360,
-      "shuri_goemon_mean": 30018.8,
-      "shuri_goemon_max": 33181,
+      "uzui_goemon_mean": 40451.1,
+      "uzui_goemon_max": 46536,
+      "shuri_goemon_mean": 30900.2,
+      "shuri_goemon_max": 35129,
       "can_reach_99999": false
     },
     {
       "total_hitboxes": 20,
-      "uzui_goemon_mean": 51070.7,
-      "uzui_goemon_max": 67330,
-      "shuri_goemon_mean": 37298.2,
-      "shuri_goemon_max": 41783,
+      "uzui_goemon_mean": 51087.1,
+      "uzui_goemon_max": 66171,
+      "shuri_goemon_mean": 38123.3,
+      "shuri_goemon_max": 43022,
       "can_reach_99999": false
     },
     {
       "total_hitboxes": 24,
-      "uzui_goemon_mean": 60126.9,
-      "uzui_goemon_max": 80712,
-      "shuri_goemon_mean": 45088.5,
-      "shuri_goemon_max": 49270,
+      "uzui_goemon_mean": 60315.5,
+      "uzui_goemon_max": 79389,
+      "shuri_goemon_mean": 45838.6,
+      "shuri_goemon_max": 51139,
       "can_reach_99999": false
     }
   ]
-}
+}

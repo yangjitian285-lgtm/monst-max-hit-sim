@@ -65,8 +65,8 @@ def analyze_ode_bifurcation(params: CalibratedParams) -> Dict[str, Any]:
     L_eff = 520.0                                         # 平均壁間距離 (px)
     v_stop = params.stop_speed_px_per_sec                # 85 px/s
 
-    # 代表初速: 宇髄改 (389.42 + 131.7純加速) * 2.15SS * 2.55 = ~2856 px/s
-    v0_uzui = (389.42 + 131.7) * 2.15 * params.speed_to_px_per_sec
+    # 代表初速: 宇髄改 (389.42 + 131.5純加速) * 2.15SS * 2.55 = ~2855 px/s
+    v0_uzui = (389.42 + 131.5) * 2.15 * params.speed_to_px_per_sec
     # 通常壁反射＋敵貫通の平均追加減衰を含めた実効減衰率
     wall_loss_rate = (1.0 - params.wall_bounce_decel) * (1200.0 / L_eff)   # ~0.104 /s
     enemy_loss_rate = (1.0 - params.enemy_pierce_decel) * 6.5              # ~0.208 /s
@@ -665,7 +665,7 @@ def main() -> None:
             guardian_id="patrasche_lv10", goemon_pre_deployed=True, wife_accel_coupling=0.50,
         ),
         run_mc_v3(
-            "S2. 【訓練場ヴィーラ】宇髄改 × 石川五右衛門改 × ネオ改 × マサムネ約束（守護獣フリー・標準嫁連動50%）",
+            "S2. 【訓練場ヴィーラ】宇髄改 × 石川五右衛門改 × ネオ改 × マサムネ約束（守護獣なし・マサムネのバブリーは1Pに付かない・標準嫁連動50%）",
             quest=q_vira, party=party_uzui_goemon_masa, friendships_db=friendships, params=cal_params,
             guardian_id="none", goemon_pre_deployed=True, wife_accel_coupling=0.50,
         ),
@@ -768,6 +768,11 @@ def main() -> None:
     lines.append("モンスト 理論上の最大ヒット数 v3.0：数理モデル完全検証レポート")
     lines.append("（連続時間ODE分岐解析 × 石川五右衛門改4面加速壁/全敵加速 × シュリ神化 vs 宇髄改 × 不確実性バンド）")
     lines.append("=" * 88)
+    lines.append("【注意】以下の数値はモデル上の試算です。次の前提は公開情報で確認できていません:")
+    lines.append("  - 石川五右衛門改の加速壁が4面すべてに張られ、アクセラレータ状態とともに次ターン以降5ターン残ること")
+    lines.append("  - 1ターン25秒で強制停止すること（五右衛門改ありの試算は全試行がこの上限まで走るため、結果はほぼ25秒に比例）")
+    lines.append("  - 訓練場の敵が1ダメ固定で倒れないこと、シュリSSの貫通弾が1接触16発であること")
+    lines.append("  - また訓練場のプレイは戦績にカウントされないとの記載がある（https://altema.jp/monsuto/kunrenjyo）")
     lines.append("")
 
     lines.append("【1. 連続時間ODE（速度ダイナミクス）による分岐臨界条件の証明】")

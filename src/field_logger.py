@@ -55,7 +55,7 @@ def diagnose_bottleneck(entry: Dict[str, Any]) -> str:
     if not def_up:
         return "【防御アップ未適用リスク】減速停止だが防御アップなし → 雑魚が途中で削れるリスクあり。闇魔導士防御アップを徹底"
     if hits < 10000:
-        return "【稼働時間・追従友情不足】減速停止で1万未満 → マサムネ(約束)アシストバブリーorパトラッシュ4T前発動＋ネオ改(リング&アクセラレータ)で稼働時間と追従密度を拡張"
+        return "【稼働時間・追従友情不足】減速停止で1万未満 → パトラッシュ4T前発動（減速率緩和）＋ネオ改(リング&アクセラレータ)で稼働時間と追従密度を拡張"
     return "【高水準達成】減速停止で1万hit突破 → 射出角微調整（味方3体全触れ＆中央クラスタ滞在最大化）と加速実EL厳選で1.5万〜1.9万帯へ"
 
 
@@ -108,7 +108,7 @@ def generate_phase3_log_templates() -> Dict[str, Any]:
             "guardian_id": "none",
             "berry_mode": "pure_speed_6el",
             "reverse_spec_mode": "normal",
-            "shot_angle_note": "記入例：ボス2突入時マサムネ約束バブリー＋ネオ改事前SSアクセラレータ＋闇魔導士防御アップ",
+            "shot_angle_note": "記入例：パトラッシュ4T前発動＋ネオ改事前SSアクセラレータ＋闇魔導士防御アップ",
         },
     ]
 

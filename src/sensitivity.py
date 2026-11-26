@@ -102,7 +102,7 @@ def run_sensitivity_and_limits(calibrated_params: CalibratedParams) -> Dict[str,
         {"stage": "2. +厳格逆厳選わくわく（加撃速NG：純加速/加速命ELのみ）", **step2, "delta_mean": round(step2["mean"] - step1["mean"], 1)},
         {"stage": "3. +ステージ最適化（ステ5→ボス2/3：11部位判定＆密集）", **step3, "delta_mean": round(step3["mean"] - step2["mean"], 1)},
         {"stage": "4A. +パトラッシュ4T前発動（減速率25%緩和バブリー）", **step4_pat, "delta_mean": round(step4_pat["mean"] - step3["mean"], 1)},
-        {"stage": "4B. [代替]マサムネ約束アシスト（守護獣不要バブリー付与）", **step4_masa, "delta_mean": round(step4_masa["mean"] - step3["mean"], 1)},
+        {"stage": "4B. [代替]マサムネ約束を4Pに編成（アシストは自身のみ→1Pに効果なし）", **step4_masa, "delta_mean": round(step4_masa["mean"] - step3["mean"], 1)},
     ]
 
     # 2) 1フレーム/1判定物理変数スイープ（ボス部位判定数・タイムアウト秒数・フレーム間引き閾値）
