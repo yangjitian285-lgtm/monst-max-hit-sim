@@ -1,0 +1,77 @@
+{
+  "schema_columns": [
+    "log_id",
+    "date",
+    "quest_id",
+    "stage_number",
+    "remaining_enemies",
+    "defense_up_active",
+    "turn_end_reason",
+    "measured_hits",
+    "party_1p_to_4p",
+    "use_ss",
+    "guardian_id",
+    "berry_mode",
+    "reverse_spec_mode",
+    "shot_angle_note",
+    "auto_bottleneck_diagnosis"
+  ],
+  "allowed_turn_end_reasons": [
+    "enemy_wiped",
+    "speed_stopped",
+    "timeout_forced_stop"
+  ],
+  "sample_and_baseline_logs": [
+    {
+      "log_id": "RUN-000-BASELINE",
+      "date": "2026-11-26",
+      "quest_id": "antithesis_st5",
+      "stage_number": 5,
+      "remaining_enemies": 7,
+      "defense_up_active": true,
+      "turn_end_reason": "speed_stopped",
+      "measured_hits": 6597,
+      "party_1p_to_4p": "uzui_kai / standard / standard / standard",
+      "use_ss": true,
+      "guardian_id": "none",
+      "berry_mode": "none",
+      "reverse_spec_mode": "normal",
+      "shot_angle_note": "基準実測ベンチマーク（闇魔導士防御アップ後に宇髄SS）",
+      "auto_bottleneck_diagnosis": "【稼働時間・追従友情不足】減速停止で1万未満 → マサムネ(約束)アシストバブリーorパトラッシュ4T前発動＋ネオ改(リング&アクセラレータ)で稼働時間と追従密度を拡張"
+    },
+    {
+      "log_id": "RUN-001-TEMPLATE-EARLYKILL",
+      "date": "YYYY-MM-DD",
+      "quest_id": "antithesis_boss2",
+      "stage_number": 7,
+      "remaining_enemies": 8,
+      "defense_up_active": false,
+      "turn_end_reason": "enemy_wiped",
+      "measured_hits": 4200,
+      "party_1p_to_4p": "uzui_kai / neo_resonance_kai / masamune_yakusoku / benzaiten_kai",
+      "use_ss": true,
+      "guardian_id": "none",
+      "berry_mode": "pure_speed_6el",
+      "reverse_spec_mode": "normal",
+      "shot_angle_note": "記入例：光魔導士を最後に倒してしまい敵が途中で溶けたケース",
+      "auto_bottleneck_diagnosis": "【早期撃破ボトルネック】防御アップ未発動のため途中撃破で打ち切り → 闇魔導士を最後に倒して1ダメ化を維持"
+    },
+    {
+      "log_id": "RUN-002-TEMPLATE-TARGET",
+      "date": "YYYY-MM-DD",
+      "quest_id": "antithesis_boss2",
+      "stage_number": 7,
+      "remaining_enemies": 8,
+      "defense_up_active": true,
+      "turn_end_reason": "speed_stopped",
+      "measured_hits": 14800,
+      "party_1p_to_4p": "uzui_kai / neo_resonance_kai / masamune_yakusoku / benzaiten_kai",
+      "use_ss": true,
+      "guardian_id": "none",
+      "berry_mode": "pure_speed_6el",
+      "reverse_spec_mode": "normal",
+      "shot_angle_note": "記入例：ボス2突入時マサムネ約束バブリー＋ネオ改事前SSアクセラレータ＋闇魔導士防御アップ",
+      "auto_bottleneck_diagnosis": "【高水準達成】減速停止で1万hit突破 → 射出角微調整（味方3体全触れ＆中央クラスタ滞在最大化）と加速実EL厳選で1.5万〜1.9万帯へ"
+    }
+  ]
+}
